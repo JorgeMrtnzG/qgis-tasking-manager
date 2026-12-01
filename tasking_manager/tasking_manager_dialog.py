@@ -56,7 +56,7 @@ AOI_STYLE_PATH = os.path.join(
 )
 
 
-def request(url: str, token: str, params: dict[str, str] | None):
+def request(url: str, token: str | None, params: dict[str, str] | None):
     headers: dict[str, str] = {}
     token = normalize_token(token)
     if token:
@@ -100,6 +100,17 @@ def format_project(project_dict: dict[str, Any]):
     return f"#{project_id}: {project_name}"
 
 
+def fetch_countries(token: str) -> list[str]:
+    countries = request(f"{TM_API_BASE}/countries", token, None)
+    return ["", *countries["tags"]]
+
+
+def fetch_orgs(token: str) -> list[str]:
+    orgs = request(f"{TM_API_BASE}/organisations", token, None)
+    names = [o["name"] for o in orgs["organisations"]]
+    return ["", *names]
+
+
 class TaskingManagerDialog(QtWidgets.QDialog, FORM_CLASS):
     def __init__(self, parent=None):
         """Constructor."""
@@ -116,6 +127,9 @@ class TaskingManagerDialog(QtWidgets.QDialog, FORM_CLASS):
         self._login_dialog: OsmLoginDialog | None = None
         self._shutting_down = False
 
+        self._fetch_countries()
+        self._fetch_orgs()
+
         self.search_button.clicked.connect(self._fetch_projects)
         self.download_button.clicked.connect(self._download_data)
         self.close_button.clicked.connect(self.close)
@@ -123,6 +137,19 @@ class TaskingManagerDialog(QtWidgets.QDialog, FORM_CLASS):
         self.logout_button.clicked.connect(self._logout)
 
         self._load_saved_auth()
+
+    def _fetch_countries(self) -> None:
+        token = self._auth_store.token
+        countries_list = fetch_countries(token)
+        for country in countries_list:
+            self.countries_dropdown.addItem(country)
+
+    def _fetch_orgs(self) -> None:
+        token = self._auth_store.token
+        orgs = fetch_orgs(token)
+        print(orgs)
+        for org in orgs:
+            self.organisations_dropdown.addItem(org)
 
     # ------------------------------------------------------------------
     # Authentication UI

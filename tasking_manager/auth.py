@@ -44,9 +44,6 @@ DEFAULT_REDIRECT_URI = "https://tasks.hotosm.org/authorized"
 LOGIN_TIMEOUT_SECONDS = 300
 REQUEST_TIMEOUT_SECONDS = 30
 
-AUTH_USERNAME_KEY = "tasking_manager/auth/username"
-AUTH_TOKEN_KEY = "tasking_manager/auth/token"
-
 
 def normalize_token(token: str | None) -> str:
     """Return a bare Tasking Manager session token.
@@ -107,20 +104,20 @@ class AuthStore:
 
     @property
     def username(self) -> str:
-        return self._settings.value(AUTH_USERNAME_KEY, "", type=str) or ""
+        return self._settings.value("TM_USER", "", type=str) or ""
 
     @property
     def token(self) -> str:
-        return normalize_token(self._settings.value(AUTH_TOKEN_KEY, "", type=str) or "")
+        return normalize_token(self._settings.value("TM_TOKEN", "", type=str) or "")
 
     def save(self, username: str, token: str) -> None:
-        self._settings.setValue(AUTH_USERNAME_KEY, username)
-        self._settings.setValue(AUTH_TOKEN_KEY, normalize_token(token))
+        self._settings.setValue("TM_USER", username)
+        self._settings.setValue("TM_TOKEN", normalize_token(token))
         self._settings.sync()
 
     def clear(self) -> None:
-        self._settings.remove(AUTH_USERNAME_KEY)
-        self._settings.remove(AUTH_TOKEN_KEY)
+        self._settings.remove("TM_USER")
+        self._settings.remove("TM_TOKEN")
         self._settings.sync()
 
 
