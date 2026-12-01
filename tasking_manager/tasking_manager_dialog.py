@@ -344,7 +344,16 @@ class TaskingManagerDialog(QtWidgets.QDialog, FORM_CLASS):
         token = self._auth_store.token
 
         textsearch = self.textsearch_edit.text()
-        gui_params = {} if textsearch == "" else {"textSearch": textsearch}
+        country = self.countries_dropdown.currentText().strip()
+        organisation = self.organisations_dropdown.currentText().strip()
+
+        gui_params = {}
+        if textsearch != "":
+            gui_params["textSearch"] = textsearch
+        if country:
+            gui_params["country"] = country
+        if organisation:
+            gui_params["organisationName"] = organisation
 
         try:
             projects = fetch_projects(gui_params, token)
