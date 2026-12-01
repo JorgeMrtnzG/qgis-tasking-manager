@@ -147,7 +147,6 @@ class TaskingManagerDialog(QtWidgets.QDialog, FORM_CLASS):
     def _fetch_orgs(self) -> None:
         token = self._auth_store.token
         orgs = fetch_orgs(token)
-        print(orgs)
         for org in orgs:
             self.organisations_dropdown.addItem(org)
 
