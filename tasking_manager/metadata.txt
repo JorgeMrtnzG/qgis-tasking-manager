@@ -6,7 +6,7 @@
 name=Tasking Manager
 qgisMinimumVersion=3.0
 description=Plugin for HOTOSM Tasking Manager
-version=0.1
+version=0.2
 author=Jorge Martinez Gomez
 email=jorgemg0327@gmail.com
 
